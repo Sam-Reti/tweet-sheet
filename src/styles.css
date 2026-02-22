@@ -1,3 +1,71 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import "tailwindcss";
+@import 'tailwindcss';
+/* Dropdown panel background */
+.mat-mdc-select-panel {
+  background: rgb(20, 24, 38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mat-mdc-datepicker {
+  background: rgb(20, 24, 38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Individual options */
+.mat-mdc-option {
+  background: transparent;
+  color: rgba(245, 247, 255, 0.92);
+}
+
+/* Hover state */
+.mat-mdc-option:hover,
+.mat-mdc-option.mdc-list-item--selected {
+  background: rgba(140, 115, 255, 0.18) !important;
+}
+
+/* Fix faint text / ripple weirdness */
+.mat-mdc-option .mdc-list-item__primary-text {
+  color: inherit;
+}
+
+/* Calendar panel background */
+.mat-mdc-datepicker-content {
+  background: rgb(20, 24, 38) !important;
+  color: rgba(245, 247, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Calendar body */
+.mat-calendar {
+  background: rgb(20, 24, 38) !important;
+  color: white;
+}
+
+/* Day cells */
+.mat-calendar-body-cell-content {
+  color: rgba(245, 247, 255, 0.92);
+  border-radius: 8px;
+}
+
+/* Hover / active states */
+.mat-calendar-body-cell:hover .mat-calendar-body-cell-content {
+  background: rgba(140, 115, 255, 0.18);
+}
+
+/* Selected day */
+.mat-calendar-body-selected {
+  background: rgba(140, 115, 255, 0.35) !important;
+  color: white !important;
+}
+
+/* Header text (month / year) */
+.mat-calendar-header {
+  color: rgba(245, 247, 255, 0.95);
+}
+
+/* Navigation arrows */
+.mat-calendar-previous-button,
+.mat-calendar-next-button {
+  color: rgba(245, 247, 255, 0.85);
+}

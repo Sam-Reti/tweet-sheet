@@ -1,0 +1,122 @@
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">TS</div>
+
+      <div class="titles">
+        <h1>Tweet Sheet</h1>
+        <p>Log birds fast. Review later.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>Add a sighting</h2>
+
+      <form class="form" [formGroup]="formGroup">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Species</mat-label>
+          <input
+            class="input-fields"
+            matInput
+            formControlName="species"
+            placeholder="e.g. Red-tailed hawk"
+            autocomplete="off"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender" class="input-fields">
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Unknown">Unknown</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Location</mat-label>
+          <input
+            class="input-fields"
+            matInput
+            formControlName="location"
+            placeholder="e.g. Castle Rock"
+            autocomplete="off"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Date</mat-label>
+          <input
+            class="input-fields"
+            matInput
+            [matDatepicker]="picker"
+            formControlName="date"
+            placeholder="Choose a date"
+            autocomplete="off"
+          />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-stroked-button type="button" class="primary" (click)="addBird()">
+            Add Bird
+          </button>
+
+          <button mat-raised-button type="button" class="ghost" (click)="formGroup.reset()">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>My sightings</h2>
+
+        <div class="count">
+          @if (birds | async; as b) {
+            {{ b.length }}
+          } @else {
+            0
+          }
+          total
+        </div>
+      </div>
+
+      <div class="sightings">
+        @if (birds | async; as list) {
+          @if (list.length === 0) {
+            <div class="empty">
+              <div class="empty-title">No sightings yet</div>
+              <div class="empty-sub">Add your first bird above.</div>
+            </div>
+          } @else {
+            @for (bird of list; track bird.id) {
+              <div class="sighting-card">
+                <div class="row">
+                  <div class="species">
+                    {{ bird['Species'] }}
+                  </div>
+
+                  <div class="meta">
+                    <span class="pill">{{ bird['Gender'] }}</span>
+                    <span class="sep">•</span>
+                    <span class="location">{{ bird['Location'] }}</span>
+                    <span class="sep">•</span>
+                    <span class="date">{{ bird['date'] | date: 'MM/dd/yyyy' }}</span>
+                    <button mat-icon-button class="delete" (click)="deleteBird(bird.id)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        }
+      </div>
+    </section>
+  </main>
+</div>

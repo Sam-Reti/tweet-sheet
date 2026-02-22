@@ -1,0 +1,263 @@
+/* Page background */
+.page {
+  min-height: 100vh;
+  padding: 22px 18px 40px;
+  color: rgba(245, 247, 255, 0.92);
+  background:
+    radial-gradient(900px 500px at 18% 12%, rgba(140, 115, 255, 0.22), transparent 55%),
+    radial-gradient(700px 420px at 82% 18%, rgba(0, 210, 255, 0.14), transparent 55%),
+    radial-gradient(700px 500px at 50% 88%, rgba(255, 215, 0, 0.06), transparent 60%),
+    linear-gradient(180deg, #070a14 0%, #090c18 40%, #070a14 100%);
+}
+
+/* Top bar */
+.topbar {
+  max-width: 980px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  background: linear-gradient(135deg, rgba(140, 115, 255, 0.85), rgba(0, 210, 255, 0.55));
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.titles p {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: rgba(210, 216, 235, 0.75);
+}
+
+/* Layout: form card + list below it */
+.content {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+/* Shared card styling */
+.card,
+.list-card {
+  border-radius: 18px;
+  background: rgba(12, 16, 32, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(14px);
+}
+
+.card {
+  padding: 18px;
+}
+
+.list-card {
+  padding: 16px;
+}
+
+.card h2,
+.list-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: rgba(245, 247, 255, 0.95);
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  width: 100%;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.primary,
+.ghost {
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.ghost {
+  opacity: 0.92;
+}
+
+/* List header */
+.list-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.count {
+  font-size: 0.9rem;
+  color: rgba(210, 216, 235, 0.72);
+}
+
+/* Sightings list */
+.sightings {
+  display: grid;
+  gap: 10px;
+}
+
+/* Individual sighting card */
+.sighting-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.sighting-card:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.mat-mdc-form-field-infix {
+  padding: 12px 14px !important;
+}
+
+.mat-mdc-notched-outline {
+  border-radius: 16px !important;
+}
+
+.mat-mdc-notched-outline__leading,
+.mat-mdc-notched-outline__notch,
+.mat-mdc-notched-outline__trailing {
+  border-width: 1.2px !important;
+}
+
+/* Extra rounding for all Material form fields */
+.mat-mdc-form-field,
+.mat-mdc-form-field-infix,
+.mat-mdc-notched-outline {
+  border-radius: 20px !important;
+}
+
+/* Force extra rounding for MDC Material fields */
+.mdc-notched-outline,
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-radius: 20px !important;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.species {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: rgba(245, 247, 255, 0.95);
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(210, 216, 235, 0.82);
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(140, 115, 255, 0.18);
+  border: 1px solid rgba(140, 115, 255, 0.25);
+  color: rgba(235, 238, 255, 0.95);
+  font-weight: 600;
+}
+
+.sep {
+  opacity: 0.55;
+}
+
+.location {
+  opacity: 0.9;
+}
+
+/* Empty state */
+.empty {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.empty-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.empty-sub {
+  color: rgba(210, 216, 235, 0.72);
+  font-size: 0.92rem;
+}
+.input-fields {
+  padding-left: 10px;
+}
+
+/* Add margin to the Material select arrow */
+:host ::ng-deep .mat-mdc-select-arrow {
+  margin-right: 12px !important;
+}
